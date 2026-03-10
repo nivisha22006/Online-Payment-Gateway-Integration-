@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fine Payment</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+}
+
+.container{
+width:350px;
+margin:auto;
+margin-top:80px;
+}
+
+button{
+padding:12px;
+width:100%;
+margin-top:15px;
+font-size:18px;
+background:#4285f4;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.receipt{
+background:white;
+color:black;
+width:320px;
+margin:auto;
+margin-top:100px;
+padding:20px;
+border-radius:10px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Payment Page -->
+<div id="paymentPage">
+
+<h2>Online Fine Payment</h2>
+
+<h1>₹500</h1>
+
+<p><b>Name:</b> Nivi</p>
+<p><b>Fine ID:</b> FN1025</p>
+<p><b>Violation:</b> Traffic Rule Violation</p>
+
+<button onclick="generateQR()">Generate QR</button>
+
+<div id="qrcode"></div>
+
+<br>
+
+<button onclick="showSuccess()">Next</button>
+
+</div>
+
+
+<!-- Success Page -->
+<div id="successPage" class="hidden">
+
+<div class="receipt">
+
+<h2>Payment Successful ✅</h2>
+
+<p><b>Name:</b> Nivi</p>
+<p><b>Fine ID:</b> FN1025</p>
+<p><b>Amount Paid:</b> ₹500</p>
+<p><b>Status:</b> Paid</p>
+<p><b>Date:</b> 11 March 2026</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function generateQR(){
+
+document.getElementById("qrcode").innerHTML="";
+
+var upiLink="upi://pay?pa=nnivi470-2@oksbi&pn=Nivi&am=500&cu=INR";
+
+new QRCode(document.getElementById("qrcode"),{
+text:upiLink,
+width:200,
+height:200
+});
+
+}
+
+function showSuccess(){
+document.getElementById("paymentPage").style.display="none";
+document.getElementById("successPage").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
